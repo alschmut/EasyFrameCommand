@@ -53,7 +53,7 @@ To generate screenshots like in the example above, just follow the below steps:
     ```
 
 ## Which devices are supported?
-See [Sources/EasyFrameCommand/Model/SupportedDevice.swift](Sources/EasyFrameCommand/Model/SupportedDevice.swift). The device frames have been taken from https://github.com/fastlane/frameit-frames.
+See [Sources/EasyFrameCommand/Model/SupportedDevice.swift](Sources/EasyFrameCommand/Model/SupportedDevice.swift). The device frames have been taken from https://github.com/fastlane/frameit-frames. Landscape screenshots are supported for the iPad Pro via a rotated copy of its frame.
 
 ## Where to adjust the SwiftUI layout?
 See [Sources/EasyFrameCommand/View/ScreenshotDesignView.swift](Sources/EasyFrameCommand/View/ScreenshotDesignView.swift)

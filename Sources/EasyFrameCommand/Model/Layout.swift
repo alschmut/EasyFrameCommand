@@ -14,8 +14,9 @@ struct Layout {
     let devicePositioningOffset: CGSize
     let clipCornerRadius: CGFloat
     
+    /// Scales by the long side, so a landscape page keeps the text size of its portrait counterpart
     func relative(_ value: CGFloat) -> CGFloat {
-        deviceScreenSize.height / 2796 * value
+        max(deviceScreenSize.width, deviceScreenSize.height) / 2796 * value
     }
     
     var allSupportedScreenSizes: [CGSize] {

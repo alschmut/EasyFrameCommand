@@ -10,12 +10,14 @@ import Foundation
 enum SupportedDevice: CaseIterable {
     case iPhone14ProMax
     case iPadPro
+    case iPadProLandscape
     case iPhoneSE3rdGen
 
     var layout: Layout {
         switch self {
         case .iPhone14ProMax: .iPhone14ProMax
         case .iPadPro: .iPadPro
+        case .iPadProLandscape: .iPadProLandscape
         case .iPhoneSE3rdGen: .iPhoneSE3rdGen
         }
     }
@@ -53,6 +55,17 @@ private extension Layout {
         clipCornerRadius: 35
     )
 
+    /// Uses a copy of the iPad Pro frame rotated 90° clockwise
+    static let iPadProLandscape = Self(
+        deviceImageName: "Apple iPad Pro (12.9-inch) (4th generation) Space Gray Landscape.png",
+        deviceScreenSize: .iPadPro6thGen13Inch.landscape,
+        additionalScreenSizes: [
+            .iPadPro13Inch.landscape
+        ],
+        devicePositioningOffset: .init(width: 0, height: 2),
+        clipCornerRadius: 35
+    )
+
     static let iPhoneSE3rdGen = Self(
         deviceImageName: "Apple iPhone SE Black.png",
         deviceScreenSize: .iPhoneSE3rdGen,
@@ -69,4 +82,8 @@ private extension CGSize {
     static let iPadPro6thGen13Inch = CGSize(width: 2048, height: 2732)
     static let iPadPro13Inch = CGSize(width: 2064, height: 2752)
     static let iPhoneSE3rdGen = CGSize(width: 750, height: 1334)
+
+    var landscape: CGSize {
+        CGSize(width: height, height: width)
+    }
 }
