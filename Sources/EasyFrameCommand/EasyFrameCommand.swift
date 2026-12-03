@@ -66,6 +66,7 @@ struct EasyFrameCommand: AsyncParsableCommand {
             deviceNSImage: deviceNSImage,
             deviceScreenSize: layout.deviceScreenSize,
             clipCornerRadius: layout.clipCornerRadius,
+            clipTrailingCornerRadius: layout.clipTrailingCornerRadius ?? layout.clipCornerRadius,
             devicePositioningOffset: layout.devicePositioningOffset
         )
         let framedScreenshotNSImage = try FileHelper.getNSImage(

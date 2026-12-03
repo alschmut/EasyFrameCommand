@@ -12,6 +12,7 @@ struct FramedScreenshotView: View {
     let deviceNSImage: NSImage
     let deviceScreenSize: CGSize
     let clipCornerRadius: CGFloat
+    let clipTrailingCornerRadius: CGFloat
     let devicePositioningOffset: CGSize
 
     var body: some View {
@@ -19,7 +20,12 @@ struct FramedScreenshotView: View {
             Image(nsImage: screenshotNSImage)
                 .resizable()
                 .frame(width: deviceScreenSize.width, height: deviceScreenSize.height)
-                .clipShape(RoundedRectangle(cornerRadius: clipCornerRadius))
+                .clipShape(UnevenRoundedRectangle(
+                    topLeadingRadius: clipCornerRadius,
+                    bottomLeadingRadius: clipCornerRadius,
+                    bottomTrailingRadius: clipTrailingCornerRadius,
+                    topTrailingRadius: clipTrailingCornerRadius
+                ))
 
             Image(nsImage: deviceNSImage)
                 .resizable()

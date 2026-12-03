@@ -13,6 +13,8 @@ struct Layout {
     var additionalScreenSizes: [CGSize] = []
     let devicePositioningOffset: CGSize
     let clipCornerRadius: CGFloat
+    /// Overrides `clipCornerRadius` for the right corners (the iPhone Duo has small left and large right corners)
+    var clipTrailingCornerRadius: CGFloat?
     
     /// Scales by the long side, so a landscape page keeps the text size of its portrait counterpart
     func relative(_ value: CGFloat) -> CGFloat {

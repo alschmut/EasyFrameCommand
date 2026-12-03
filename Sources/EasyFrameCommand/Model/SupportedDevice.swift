@@ -12,6 +12,7 @@ enum SupportedDevice: CaseIterable {
     case iPadPro
     case iPadProLandscape
     case iPhoneSE3rdGen
+    case iPhoneDuo
 
     var layout: Layout {
         switch self {
@@ -19,6 +20,7 @@ enum SupportedDevice: CaseIterable {
         case .iPadPro: .iPadPro
         case .iPadProLandscape: .iPadProLandscape
         case .iPhoneSE3rdGen: .iPhoneSE3rdGen
+        case .iPhoneDuo: .iPhoneDuo
         }
     }
     
@@ -72,6 +74,15 @@ private extension Layout {
         devicePositioningOffset: .init(width: 0, height: 2),
         clipCornerRadius: 0
     )
+
+    static let iPhoneDuo = Self(
+        deviceImageName: "Apple iPhone Duo White.png",
+        deviceScreenSize: .iPhoneDuo,
+        devicePositioningOffset: .zero,
+        clipCornerRadius: 30,
+        clipTrailingCornerRadius: 180
+    )
+
 }
 
 private extension CGSize {
@@ -82,6 +93,7 @@ private extension CGSize {
     static let iPadPro6thGen13Inch = CGSize(width: 2048, height: 2732)
     static let iPadPro13Inch = CGSize(width: 2064, height: 2752)
     static let iPhoneSE3rdGen = CGSize(width: 750, height: 1334)
+    static let iPhoneDuo = CGSize(width: 1398, height: 2034)
 
     var landscape: CGSize {
         CGSize(width: height, height: width)
