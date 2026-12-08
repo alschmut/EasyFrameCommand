@@ -21,7 +21,7 @@ struct ScreenshotDesignView: View {
 
             VStack(spacing: 0) {
                 VStack(spacing: layout.relative(37)) {
-                    let titleFontSize: CGFloat = 110
+                    let titleFontSize: CGFloat = 120
                     Text(title)
                         .font(.system(size: layout.relative(titleFontSize)))
                         .lineSpacing(layout.relative(titleFontSize) / 7)
