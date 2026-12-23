@@ -19,22 +19,22 @@ struct ScreenshotDesignView: View {
             PageBackgroundView(pageBackground: pageBackground)
 
             VStack(spacing: 0) {
-                let titleFontSize: CGFloat = 120
+                let titleFontSize: CGFloat = 128
                 Text(title)
                     .font(.system(size: layout.relative(titleFontSize)))
                     .lineSpacing(layout.relative(titleFontSize) / 7)
-                    .kerning(layout.relative(titleFontSize) / 30)
                     .fontWeight(.bold)
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, layout.relative(10))
+                    .lineLimit(3)
+                    .padding(.horizontal, layout.relative(20))
                     .frame(height: titleFrameHeight)
 
                 Image(nsImage: framedScreenshotNSImage)
                     .resizable()
                     .scaledToFit()
                     .shadow(radius: layout.relative(20))
-                    .padding(.bottom, layout.relative(80))
+                    .padding(.bottom, layout.relative(50))
                     .frame(height: screenshotFrameHeight)
             }
         }
@@ -42,7 +42,7 @@ struct ScreenshotDesignView: View {
     }
 
     private var titleFrameHeight: CGFloat {
-        layout.deviceScreenSize.height * 0.2
+        layout.deviceScreenSize.height * 0.22
     }
 
     private var screenshotFrameHeight: CGFloat {
