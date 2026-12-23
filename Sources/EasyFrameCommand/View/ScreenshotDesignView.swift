@@ -12,7 +12,6 @@ struct ScreenshotDesignView: View {
     let locale: String
     let pageBackground: PageBackgroundConfig
     let title: String
-    let description: String?
     let framedScreenshotNSImage: NSImage
 
     var body: some View {
@@ -20,28 +19,16 @@ struct ScreenshotDesignView: View {
             PageBackgroundView(pageBackground: pageBackground)
 
             VStack(spacing: 0) {
-                VStack(spacing: layout.relative(37)) {
-                    let titleFontSize: CGFloat = 120
-                    Text(title)
-                        .font(.system(size: layout.relative(titleFontSize)))
-                        .lineSpacing(layout.relative(titleFontSize) / 7)
-                        .kerning(layout.relative(titleFontSize) / 30)
-                        .fontWeight(.bold)
-
-                    if let description, !description.isEmpty {
-                        let descriptionFontSize: CGFloat = 75
-                        Text(description)
-                            .font(.system(size: layout.relative(descriptionFontSize)))
-                            .lineSpacing(layout.relative(descriptionFontSize) / 7)
-                            .kerning(layout.relative(descriptionFontSize) / 30)
-                            .fontWeight(.light)
-                            .padding(.horizontal, layout.relative(35))
-                    }
-                }
-                .foregroundStyle(.white)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, layout.relative(10))
-                .frame(height: titleFrameHeight)
+                let titleFontSize: CGFloat = 120
+                Text(title)
+                    .font(.system(size: layout.relative(titleFontSize)))
+                    .lineSpacing(layout.relative(titleFontSize) / 7)
+                    .kerning(layout.relative(titleFontSize) / 30)
+                    .fontWeight(.bold)
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, layout.relative(10))
+                    .frame(height: titleFrameHeight)
 
                 Image(nsImage: framedScreenshotNSImage)
                     .resizable()
@@ -69,7 +56,6 @@ struct ScreenshotDesignView: View {
         locale: "en-GB",
         pageBackground: .defaultGradient,
         title: "My title",
-        description: "My description",
         framedScreenshotNSImage: NSImage()
     )
 }

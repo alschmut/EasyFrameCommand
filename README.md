@@ -112,24 +112,24 @@ parent-folder/
     "pages": [
         {
             "languages": [
-                { "locale": "en-GB", "title": "Title 1 EN", "description": "Description" },
-                { "locale": "de-DE", "title": "Title 1 DE", "description": "Description" }
+                { "locale": "en-GB", "title": "Title 1 EN" },
+                { "locale": "de-DE", "title": "Title 1 DE" }
             ],
             "screenshot": "1-calendar",
             "pageBackgroundId": "sunset"
         },
         {
             "languages": [
-                { "locale": "en-GB", "title": "Title 2 EN", "description": "Description" },
-                { "locale": "de-DE", "title": "Title 2 DE", "description": "Description" }
+                { "locale": "en-GB", "title": "Title 2 EN" },
+                { "locale": "de-DE", "title": "Title 2 DE" }
             ],
             "screenshot": "2-list",
             "pageBackgroundId": "ocean"
         },
         {
             "languages": [
-                { "locale": "en-GB", "title": "Title 3 EN", "description": "Description" },
-                { "locale": "de-DE", "title": "Title 3 DE", "description": "Description" }
+                { "locale": "en-GB", "title": "Title 3 EN" },
+                { "locale": "de-DE", "title": "Title 3 DE" }
             ],
             "screenshot": "3-add-entry",
             "pageBackgroundId": "sunset"

@@ -27,7 +27,6 @@ struct PageConfig: Decodable {
 struct LanguageConfig: Decodable {
     let locale: String
     let title: String
-    let description: String?
 }
 
 struct PageBackgroundConfig: Decodable {

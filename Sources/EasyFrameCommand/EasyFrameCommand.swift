@@ -79,7 +79,6 @@ struct EasyFrameCommand: AsyncParsableCommand {
             locale: languageConfig.locale,
             pageBackground: pageBackground,
             title: languageConfig.title,
-            description: languageConfig.description,
             framedScreenshotNSImage: framedScreenshotNSImage
         )
         let screenshotDesignViewNSImage = try FileHelper.getNSImage(
