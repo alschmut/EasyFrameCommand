@@ -41,13 +41,20 @@ struct FileHelper {
 
     @MainActor
     static func getNSImage<Content: View>(fromView view: Content, size: CGSize) throws -> NSImage {
-        let renderer = ImageRenderer(content: view)
+        // A proposed size alone lets content wider than it (a long title on a narrow screen) grow the
+        // rendered image, so the frame pins the view to the exact output size.
+        let renderer = ImageRenderer(content: view.frame(width: size.width, height: size.height))
         renderer.proposedSize = .init(size)
         renderer.scale = 1.0
-        guard let nsImage = renderer.nsImage else {
+        // `cgImage` honours `scale`; `nsImage` follows the screen's backing scale (2x on Retina Macs).
+        guard let cgImage = renderer.cgImage else {
             throw EasyFrameError.imageOperationFailure("Error: can't generate image from view")
         }
-        return nsImage
+        let pixelSize = CGSize(width: cgImage.width, height: cgImage.height)
+        guard pixelSize == size else {
+            throw EasyFrameError.imageOperationFailure("Error: rendered \(pixelSize) instead of \(size)")
+        }
+        return NSImage(cgImage: cgImage, size: size)
     }
 
     static func getBundledNSImage(fromFileName fileName: String) throws -> NSImage {

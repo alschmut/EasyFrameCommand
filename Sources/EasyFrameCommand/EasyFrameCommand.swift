@@ -71,7 +71,7 @@ struct EasyFrameCommand: AsyncParsableCommand {
         )
         let framedScreenshotNSImage = try FileHelper.getNSImage(
             fromView: framedScreenshotView,
-            size: deviceNSImage.size
+            size: deviceNSImage.pixelSize
         )
 
         let screenshotDesignView = ScreenshotDesignView(
